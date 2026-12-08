@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>MediDiagnóstica | Revisión de evidencias</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="casos.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#caso-titulo">Saltar a la alerta</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <strong>MediDiagnóstica</strong>
+          <span>Revisión de evidencias</span>
+        </div>
+      </div>
+      <span class="demo-label">Demostración con datos ficticios</span>
+    </div>
+  </header>
+
+  <noscript><p class="noscript">Activa JavaScript en el navegador para probar la revisión de referencias.</p></noscript>
+
+  <main class="workspace" id="workspace" hidden>
+    <aside class="cases" aria-labelledby="casos-titulo">
+      <h2 id="casos-titulo">Alertas ficticias</h2>
+      <div id="casos" class="case-list"></div>
+    </aside>
+
+    <section class="case" aria-labelledby="caso-titulo">
+      <header class="case-header">
+        <div>
+          <p class="case-code" id="caso-codigo"></p>
+          <h1 id="caso-titulo" tabindex="-1"></h1>
+          <p id="caso-contexto"></p>
+        </div>
+        <div class="case-progress">
+          <span id="caso-progreso"></span>
+          <progress id="caso-barra" aria-label="Referencias con revisión registrada"></progress>
+        </div>
+      </header>
+
+      <div class="case-columns">
+        <nav class="reference-panel" aria-labelledby="referencias-titulo">
+          <h2 id="referencias-titulo">Referencias</h2>
+          <div id="referencias" class="reference-list"></div>
+        </nav>
+
+        <article class="detail" aria-labelledby="referencia-titulo">
+          <header class="detail-header">
+            <p class="section-label">Cita incluida en la alerta</p>
+            <h2 id="referencia-titulo" tabindex="-1"></h2>
+            <p id="referencia-publicacion"></p>
+            <p class="identifier" id="referencia-id"></p>
+          </header>
+
+          <section class="evidence" id="evidencia" aria-labelledby="evidencia-titulo" hidden>
+            <h3 id="evidencia-titulo">Evidencia para valorar</h3>
+            <dl>
+              <dt>Afirmación de la alerta</dt>
+              <dd id="evidencia-afirmacion"></dd>
+              <dt>Extracto del estudio ficticio</dt>
+              <dd id="evidencia-extracto"></dd>
+            </dl>
+          </section>
+
+          <section class="bibliography" aria-labelledby="catalogo-titulo">
+            <div class="heading-row">
+              <h3 id="catalogo-titulo">Cotejo bibliográfico</h3>
+              <span class="badge" id="catalogo-estado"></span>
+            </div>
+            <p id="catalogo-mensaje"></p>
+            <dl class="differences" id="catalogo-diferencias" hidden></dl>
+          </section>
+
+          <section class="review" aria-labelledby="revision-titulo">
+            <h3 id="revision-titulo">Revisión manual</h3>
+            <p>Valora si la referencia respalda la alerta. El cotejo solo comprueba los datos de la cita.</p>
+            <form id="revision-form">
+              <label for="revisor">Perfil revisor ficticio</label>
+              <select id="revisor" required>
+                <option value="">Selecciona un perfil</option>
+                <option value="oncologia">Oncología de prueba</option>
+                <option value="calidad">Calidad de prueba</option>
+              </select>
+
+              <label for="decision">Decisión</label>
+              <select id="decision" required>
+                <option value="">Selecciona una decisión</option>
+                <option value="pertinente">Aporta evidencia</option>
+                <option value="no-pertinente">No aporta evidencia</option>
+                <option value="seguimiento">Requiere seguimiento</option>
+              </select>
+
+              <label for="motivo">Motivo</label>
+              <textarea id="motivo" rows="3" maxlength="500" required placeholder="Describe qué justifica tu decisión en este caso ficticio"></textarea>
+
+              <p id="revision-borrador" class="draft-notice" role="status"></p>
+              <div class="review-actions">
+                <button class="save-button" type="submit">Guardar revisión</button>
+                <button class="discard-button" id="descartar" type="button" hidden>Descartar cambios</button>
+              </div>
+              <p id="revision-aviso" class="feedback" role="status"></p>
+            </form>
+          </section>
+
+          <section class="history" aria-labelledby="historial-titulo">
+            <h3 id="historial-titulo">Historial de esta referencia</h3>
+            <p id="historial-vacio">Aún no hay revisiones guardadas para esta referencia.</p>
+            <ol id="historial-lista" reversed hidden></ol>
+          </section>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Prototipo académico. Las revisiones se guardan en este navegador.</footer>
+</body>
+</html>
