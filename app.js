@@ -34,6 +34,7 @@ const fechaLocal = new Intl.DateTimeFormat("es-ES", {
 const interfaz = {
   area: document.getElementById("workspace"),
   casos: document.getElementById("casos"),
+  probarEvidencia: document.getElementById("probar-evidencia"),
   casoCodigo: document.getElementById("caso-codigo"),
   casoTitulo: document.getElementById("caso-titulo"),
   casoContexto: document.getElementById("caso-contexto"),
@@ -44,6 +45,7 @@ const interfaz = {
   referenciaPublicacion: document.getElementById("referencia-publicacion"),
   referenciaId: document.getElementById("referencia-id"),
   evidencia: document.getElementById("evidencia"),
+  evidenciaTitulo: document.getElementById("evidencia-titulo"),
   afirmacion: document.getElementById("evidencia-afirmacion"),
   extracto: document.getElementById("evidencia-extracto"),
   catalogoEstado: document.getElementById("catalogo-estado"),
@@ -52,6 +54,7 @@ const interfaz = {
   formulario: document.getElementById("revision-form"),
   revisor: document.getElementById("revisor"),
   decision: document.getElementById("decision"),
+  decisionAyuda: document.getElementById("decision-ayuda"),
   motivo: document.getElementById("motivo"),
   borrador: document.getElementById("revision-borrador"),
   descartar: document.getElementById("descartar"),
@@ -172,6 +175,14 @@ function contarRevisiones(caso) {
   )).length;
 }
 
+function seleccionarCaso(caso) {
+  if (caso === casoActivo) return false;
+  casoActivo = caso;
+  referenciaActiva = caso.referencias[0];
+  mostrarCaso();
+  return true;
+}
+
 function mostrarCasos() {
   const botones = casos.map((caso) => {
     const boton = opcion("case-option", caso === casoActivo);
@@ -181,11 +192,7 @@ function mostrarCasos() {
       nodo("span", "option-subtitle", `${contarRevisiones(caso)} de ${caso.referencias.length} registradas`),
     );
     boton.addEventListener("click", () => {
-      if (caso === casoActivo) return;
-      casoActivo = caso;
-      referenciaActiva = caso.referencias[0];
-      mostrarCaso();
-      interfaz.casoTitulo.focus();
+      if (seleccionarCaso(caso)) interfaz.casoTitulo.focus();
     });
     return boton;
   });
@@ -300,6 +307,12 @@ function mostrarReferencia() {
   interfaz.extracto.textContent = referenciaActiva.extracto ?? "";
   const hayExtracto = Boolean(casoActivo.afirmacion && referenciaActiva.extracto);
   interfaz.evidencia.hidden = !hayExtracto;
+  interfaz.decisionAyuda.hidden = hayExtracto;
+  if (hayExtracto) {
+    interfaz.decision.removeAttribute("aria-describedby");
+  } else {
+    interfaz.decision.setAttribute("aria-describedby", interfaz.decisionAyuda.id);
+  }
   document.getElementById("revision-instruccion").textContent = hayExtracto
     ? "Compara la afirmación con el extracto y justifica tu decisión."
     : "Este caso solo muestra la ficha bibliográfica. Puedes dejar anotado qué falta por comprobar.";
@@ -387,6 +400,12 @@ interfaz.formulario.addEventListener("submit", (evento) => {
   if (!persistente) {
     interfaz.pie.textContent = "Prototipo académico. Los cambios de esta sesión se pierden al cerrar la página.";
   }
+});
+
+interfaz.probarEvidencia.addEventListener("click", () => {
+  seleccionarCaso(casos.find((caso) => caso.id === "MD-03"));
+  interfaz.evidenciaTitulo.focus({ preventScroll: true });
+  interfaz.evidenciaTitulo.scrollIntoView({ block: "start" });
 });
 
 mostrarCaso();

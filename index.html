@@ -28,6 +28,7 @@
   <main class="workspace" id="workspace" hidden>
     <aside class="cases" aria-labelledby="casos-titulo">
       <h2 id="casos-titulo">Alertas ficticias</h2>
+      <button class="demo-example" id="probar-evidencia" type="button">Probar revisión de evidencia</button>
       <div id="casos" class="case-list"></div>
     </aside>
 
@@ -59,7 +60,7 @@
           </header>
 
           <section class="evidence" id="evidencia" aria-labelledby="evidencia-titulo" hidden>
-            <h3 id="evidencia-titulo">Evidencia para valorar</h3>
+            <h3 id="evidencia-titulo" tabindex="-1">Evidencia para valorar</h3>
             <dl>
               <dt>Afirmación de la alerta</dt>
               <dd id="evidencia-afirmacion"></dd>
@@ -90,6 +91,7 @@
               </select>
 
               <label for="decision">Decisión</label>
+              <p class="decision-help" id="decision-ayuda" hidden>Si solo tienes la ficha bibliográfica, selecciona «Requiere seguimiento».</p>
               <select id="decision" required>
                 <option value="">Selecciona una decisión</option>
                 <option value="pertinente">Aporta evidencia</option>

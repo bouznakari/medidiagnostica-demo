@@ -471,7 +471,7 @@ form select + label {
   .detail-header, .evidence, .bibliography, .review, .history { padding-inline: .85rem; }
 }
 
-.review-link {
+.review-link, .demo-example {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -480,4 +480,22 @@ form select + label {
   font-weight: 650;
   font-size: .9rem;
   text-underline-offset: .18em;
+}
+
+.demo-example {
+  margin: 0 0 .4rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  text-decoration: underline;
+}
+
+#evidencia-titulo {
+  scroll-margin-top: 1rem;
+}
+
+.decision-help {
+  margin: 0;
+  color: var(--muted);
 }
