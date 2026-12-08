@@ -10,7 +10,7 @@ const camposBibliograficos = {
 const resultadosCatalogo = {
   coincidencia: {
     etiqueta: "Coincidencia bibliográfica",
-    mensaje: "El identificador y los metadatos coinciden con el catálogo de prueba. Aún queda por valorar si la cita respalda la afirmación.",
+    mensaje: "El identificador y los metadatos coinciden con el catálogo de prueba. Comprueba el contenido antes de valorar si la cita respalda la afirmación.",
   },
   discrepancia: {
     etiqueta: "Metadatos distintos",
@@ -298,7 +298,11 @@ function mostrarReferencia() {
 
   interfaz.afirmacion.textContent = casoActivo.afirmacion ?? "";
   interfaz.extracto.textContent = referenciaActiva.extracto ?? "";
-  interfaz.evidencia.hidden = !(casoActivo.afirmacion && referenciaActiva.extracto);
+  const hayExtracto = Boolean(casoActivo.afirmacion && referenciaActiva.extracto);
+  interfaz.evidencia.hidden = !hayExtracto;
+  document.getElementById("revision-instruccion").textContent = hayExtracto
+    ? "Compara la afirmación con el extracto y justifica tu decisión."
+    : "Este caso solo muestra la ficha bibliográfica. Puedes dejar anotado qué falta por comprobar.";
 
   interfaz.catalogoEstado.textContent = resultadosCatalogo[estado].etiqueta;
   interfaz.catalogoEstado.dataset.estado = estado;

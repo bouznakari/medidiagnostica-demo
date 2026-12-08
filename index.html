@@ -14,8 +14,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <div>
+            <div>
           <strong>MediDiagnóstica</strong>
           <span>Revisión de evidencias</span>
         </div>
@@ -76,11 +75,12 @@
             </div>
             <p id="catalogo-mensaje"></p>
             <dl class="differences" id="catalogo-diferencias" hidden></dl>
+            <a class="review-link" href="#revision-titulo">Ir a la revisión</a>
           </section>
 
           <section class="review" aria-labelledby="revision-titulo">
-            <h3 id="revision-titulo">Revisión manual</h3>
-            <p>Valora si la referencia respalda la alerta. El cotejo solo comprueba los datos de la cita.</p>
+            <h3 id="revision-titulo" tabindex="-1">Revisión manual</h3>
+            <p id="revision-instruccion"></p>
             <form id="revision-form">
               <label for="revisor">Perfil revisor ficticio</label>
               <select id="revisor" required>
